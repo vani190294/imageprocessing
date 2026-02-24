@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Compressor</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+
+    <h2>Upload Image & Compress</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" required><br><br>
+
+        <button type="submit" name="quality" value="normal">Normal</button>
+        <button type="submit" name="quality" value="medium">Medium</button>
+        <button type="submit" name="quality" value="low">Low</button>
+    </form>
+
+    {% if compressed_image %}
+        <h3>Compressed Image:</h3>
+        <img src="{{ compressed_image }}" width="300"><br><br>
+        <a href="{{ compressed_image }}" download>Download Image</a>
+    {% endif %}
+
+</body>
+</html>
